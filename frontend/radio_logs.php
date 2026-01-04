@@ -204,8 +204,13 @@ function getTypeColor($type) {
 
     .empty-message {
         text-align: center;
-        padding: 40px;
+        padding: 60px 20px;
         color: #999;
+    }
+
+    .empty-message p {
+        margin-bottom: 30px;
+        font-size: 16px;
     }
 
     .btn-add {
@@ -280,11 +285,8 @@ function getTypeColor($type) {
                         <td class="log-seq"><?= htmlspecialchars($log['type_seq']) ?></td>
                         <td class="log-message"><?= htmlspecialchars($log['message']) ?></td>
                         <td class="log-action">
-                            <form method="POST" action="../backend/radio_logs.php" style="display: inline;">
-                                <input type="hidden" name="action" value="delete">
-                                <input type="hidden" name="id" value="<?= htmlspecialchars($log['id']) ?>">
-                                <button type="submit" class="delete-btn" 
-                                        onclick="return confirm('このログを削除しますか？');">削除</button>
+                            <form method="POST" style="display: inline;" onsubmit="return deleteLogWithRedirect(event, <?= $log['id'] ?>)">
+                                <button type="submit" class="delete-btn">削除</button>
                             </form>
                         </td>
                     </tr>
@@ -341,7 +343,7 @@ function getTypeColor($type) {
     <?php else: ?>
         <div class="empty-message">
             <p>まだラジオログがありません。</p>
-            <a href="radio_logs_add.php" class="btn-add" style="margin-top: 10px;">最初のログを追加する</a>
+            <a href="radio_logs_add.php" class="btn-add">最初のログを追加する</a>
         </div>
     <?php endif; ?>
 
@@ -350,6 +352,41 @@ function getTypeColor($type) {
 <footer>
 © 2025 Tactical-Ops-Dashboard · Terms · Privacy
 </footer>
+
+<script>
+async function deleteLogWithRedirect(event, logId) {
+    event.preventDefault();
+    
+    if (!confirm('このログを削除しますか？')) {
+        return false;
+    }
+    
+    try {
+        const formData = new FormData();
+        formData.append('action', 'delete');
+        formData.append('id', logId);
+        
+        const response = await fetch('../backend/radio_logs.php', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // radio_logs.phpに戻る
+            window.location.href = 'radio_logs.php';
+        } else {
+            alert('削除失敗: ' + (data.error || '不明なエラー'));
+            return false;
+        }
+    } catch (error) {
+        console.error('削除エラー:', error);
+        alert('削除処理中にエラーが発生しました');
+        return false;
+    }
+}
+</script>
 
 </body>
 </html>

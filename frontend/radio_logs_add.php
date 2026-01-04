@@ -216,7 +216,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="form-group">
             <label for="log_datetime">通信日時</label>
             <input type="datetime-local" id="log_datetime" name="log_datetime" 
-                   value="<?= date('Y-m-d\TH:i:s') ?>" required>
+            value="<?= date('Y-m-d\TH:i:s') ?>" required>
         </div>
         
         <div class="form-row">
@@ -245,7 +245,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         <div class="button-group">
             <button type="submit" class="btn btn-primary">追加</button>
-            <a href="index.php" class="btn btn-secondary" style="text-decoration: none; display: inline-block;">キャンセル</a>
+            <a href="radio_logs.php" class="btn btn-secondary" style="text-decoration: none; display: inline-block;">キャンセル</a>
+            <a href="index.php" class="btn btn-secondary" style="text-decoration: none; display: inline-block;">Topへ</a>
         </div>
     </form>
 </div>
