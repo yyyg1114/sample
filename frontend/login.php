@@ -46,7 +46,9 @@ if ($res && $res->num_rows === 1) {
     Password
     <input type="password" name="password" placeholder="password" aria-required="true">
     </label>
-    <a href="index.php" class="no-style-link"><button type="submit" >Log in</button></a>  <a href="signup.php" class="no-style-link"><button>Sign up</button></a> <a href="top.php" class="no-style-link"><button>Top</button></a>
+    <a href="index.php" class="no-style-link"><button type="submit">Log in</button></a>  
+    <a href="signup.php" class="no-style-link"><button>Sign up</button></a> 
+    <a href="top.php" class="no-style-link"><button>Top</button></a>
 </form>
 </div>
 </main>
