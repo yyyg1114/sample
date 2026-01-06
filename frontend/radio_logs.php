@@ -261,7 +261,7 @@ function getTypeColor($type) {
             <thead>
                 <tr>
                     <th style="width: 150px;">通信日時</th>
-                    <th style="width: 120px;">送信元</th>
+                    <th style="width: 180px;">送信元</th>
                     <th style="width: 120px;">種別</th>
                     <th style="width: 40px;">番号</th>
                     <th>メッセージ</th>
